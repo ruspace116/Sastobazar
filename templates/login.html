@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login — Sastobazzar{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-left">
+        <div class="auth-brand">
+            <a href="{% url 'home' %}" class="auth-logo">Sastobazzar</a>
+            <p class="auth-tagline">Nepal's smartest marketplace for buying and selling.</p>
+            <div class="auth-illustration">
+                <div class="illustration-circle"></div>
+                <div class="illustration-line"></div>
+            </div>
+        </div>
+    </div>
+    <div class="auth-right">
+        <div class="auth-form-wrap">
+            <a href="{% url 'home' %}" class="auth-back">&larr; Back to home</a>
+            <h1 class="auth-heading">Welcome Back</h1>
+            <p class="auth-subtext">Sign in to continue to Sastobazzar</p>
+            
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                    <span class="form-error">{{ field.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% if form.non_field_errors %}
+                <div class="form-error-box">
+                    {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <button type="submit" class="btn btn-accent btn-full">Sign In</button>
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account? <a href="{% url 'signup' %}">Sign Up</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

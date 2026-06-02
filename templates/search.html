@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Search Results — Sastobazzar{% endblock %}
+
+{% block content %}
+<div class="search-page">
+    <div class="search-header">
+        <h1>{% if query %}Results for "{{ query }}"{% else %}Browse All{% endif %}</h1>
+        <p class="result-count">{{ products|length }} item{{ products|length|pluralize }} found</p>
+    </div>
+
+    <div class="search-layout">
+        <aside class="filter-sidebar">
+            <form method="GET" action="{% url 'search' %}" class="filter-form">
+                <input type="hidden" name="q" value="{{ query }}">
+                
+                <div class="filter-group">
+                    <h3>Category</h3>
+                    <div class="filter-options">
+                        <label class="filter-radio">
+                            <input type="radio" name="category" value="" {% if not category %}checked{% endif %}>
+                            <span>All Categories</span>
+                        </label>
+                        {% for value, label in categories %}
+                        <label class="filter-radio">
+                            <input type="radio" name="category" value="{{ value }}" {% if category == value %}checked{% endif %}>
+                            <span>{{ label }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <h3>Price Range</h3>
+                    <div class="price-range-inputs">
+                        <input type="number" name="min_price" placeholder="Min" value="{{ min_price }}" class="form-input form-input-sm">
+                        <span>—</span>
+                        <input type="number" name="max_price" placeholder="Max" value="{{ max_price }}" class="form-input form-input-sm">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-accent btn-full">Apply Filters</button>
+            </form>
+        </aside>
+
+        <div class="search-results">
+            <div class="product-grid">
+                {% for product in products %}
+                <a href="{% url 'product_detail' product.pk %}" class="product-card">
+                    <div class="product-image-wrap">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                        {% else %}
+                        <div class="product-placeholder">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="product-info">
+                        <span class="product-category-tag">{{ product.get_category_display }}</span>
+                        <h3 class="product-title">{{ product.title }}</h3>
+                        <div class="product-price">
+                            <span class="price-new">NPR {{ product.price|floatformat:0 }}</span>
+                        </div>
+                        <span class="product-location">{{ product.location }}</span>
+                    </div>
+                </a>
+                {% empty %}
+                <div class="empty-state empty-state-full">
+                    <h3>No products found</h3>
+                    <p>Try adjusting your filters or search term.</p>
+                    <a href="{% url 'search' %}" class="btn btn-outline">Clear Filters</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

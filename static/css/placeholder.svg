@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300" fill="none">
+  <rect width="400" height="300" fill="#F3F3F0"/>
+  <g transform="translate(176, 120)" stroke="#ccc" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="0" y="0" width="48" height="36" rx="3"/>
+    <circle cx="15" cy="12" r="5"/>
+    <polyline points="0,30 14,18 24,26 32,20 48,32"/>
+  </g>
+  <text x="200" y="180" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#bbb">No Image</text>
+</svg>

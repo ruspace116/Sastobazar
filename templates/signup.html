@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sign Up — Sastobazzar{% endblock %}
+
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="auth-left">
+        <div class="auth-brand">
+            <a href="{% url 'home' %}" class="auth-logo">Sastobazzar</a>
+            <p class="auth-tagline">Create your account and start selling today.</p>
+            <div class="auth-illustration">
+                <div class="illustration-circle"></div>
+                <div class="illustration-line"></div>
+            </div>
+        </div>
+    </div>
+    <div class="auth-right">
+        <div class="auth-form-wrap">
+            <a href="{% url 'home' %}" class="auth-back">&larr; Back to home</a>
+            <h1 class="auth-heading">Create Account</h1>
+            <p class="auth-subtext">Join Sastobazzar — it's free</p>
+            
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+                {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                    <span class="form-help">{{ field.help_text }}</span>
+                    {% endif %}
+                    {% if field.errors %}
+                    <span class="form-error">{{ field.errors.0 }}</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-accent btn-full">Create Account</button>
+            </form>
+
+            <p class="auth-switch">
+                Already have an account? <a href="{% url 'login' %}">Sign In</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

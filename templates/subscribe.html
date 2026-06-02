@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Subscription Plans — Sastobazzar{% endblock %}
+
+{% block content %}
+<div class="subscribe-page">
+    <div class="subscribe-header">
+        <h1>Choose Your <em>Plan</em></h1>
+        <p>Start selling for free. Upgrade when you need more.</p>
+    </div>
+
+    <div class="plans-grid">
+        <div class="plan-card">
+            <div class="plan-name">Free</div>
+            <div class="plan-price">
+                <span class="plan-amount">NPR 0</span>
+                <span class="plan-period">/forever</span>
+            </div>
+            <ul class="plan-features">
+                <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    Up to 5 listings
+                </li>
+                <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    Basic analytics
+                </li>
+                <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    Community support
+                </li>
+                <li class="plan-feature-disabled">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    Priority placement
+                </li>
+                <li class="plan-feature-disabled">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    Unlimited listings
+                </li>
+            </ul>
+            <div class="plan-cta">
+                {% if user.is_authenticated %}
+                <span class="plan-current">Current Plan</span>
+                {% else %}
+                <a href="{% url 'signup' %}" class="btn btn-outline btn-full">Get Started Free</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="plan-card plan-card-featured">
+            <div class="plan-badge">Most Popular</div>
+            <div class="plan-name">Pro</div>
+            <div class="plan-price">
+                <span class="plan-amount">NPR 299</span>
+                <span class="plan-period">/month</span>
+            </div>
+            <ul class="plan-features">
+                <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    <strong>Unlimited</strong> listings
+                </li>
+                <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    Advanced analytics
+                </li>
+                <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    Priority support
+                </li>
+                <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    Priority placement
+                </li>
+                <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    Featured seller badge
+                </li>
+            </ul>
+            <div class="plan-cta">
+                <button class="btn btn-accent btn-full" onclick="alert('Payment integration coming soon! For now, contact support@sastobazzar.com')">
+                    Upgrade to Pro
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

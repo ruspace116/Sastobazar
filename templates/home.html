@@ -1,0 +1,179 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sastobazzar — Nepal's Smartest Marketplace{% endblock %}
+
+{% block content %}
+<!-- Hero Carousel -->
+<section class="hero-carousel" id="hero-carousel">
+    <div class="carousel-track" id="carousel-track">
+        <div class="carousel-slide active">
+            <div class="slide-content">
+                <span class="slide-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M13 2L3 14h9l-1 10 10-12h-9l1-10z"/></svg> Flash Sale</span>
+                <h1>Deals That<br><em>Move Fast</em></h1>
+                <p>Up to 60% off on electronics, fashion, and more. Limited time only.</p>
+                <a href="{% url 'search' %}" class="btn btn-accent btn-lg">Shop Now</a>
+            </div>
+        </div>
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <span class="slide-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> Home & Living</span>
+                <h1>Furnish Your<br><em>Space</em></h1>
+                <p>Quality furniture at prices that make sense. From desks to sofas.</p>
+                <a href="{% url 'search' %}?category=furniture" class="btn btn-accent btn-lg">Explore</a>
+            </div>
+        </div>
+        <div class="carousel-slide">
+            <div class="slide-content">
+                <span class="slide-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Knowledge Hub</span>
+                <h1>Books for<br><em>Every Mind</em></h1>
+                <p>Textbooks, novels, and more from sellers across Nepal.</p>
+                <a href="{% url 'search' %}?category=books" class="btn btn-accent btn-lg">Browse</a>
+            </div>
+        </div>
+    </div>
+    <button class="carousel-arrow carousel-prev" id="carousel-prev">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="carousel-arrow carousel-next" id="carousel-next">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+    <div class="carousel-dots" id="carousel-dots">
+        <span class="dot active" data-index="0"></span>
+        <span class="dot" data-index="1"></span>
+        <span class="dot" data-index="2"></span>
+    </div>
+</section>
+
+<!-- Shop by Category -->
+<section class="section">
+    <!-- Decorative shapes -->
+    <div class="shape-float shape-1" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none"><path d="M 228 0 C 172.772 0 128 44.772 128 100 L 128 0 L 0 0 L 0 28 C 0 83.228 44.772 128 100 128 L 0 128 L 0 256 L 28 256 C 83.228 256 128 211.228 128 156 L 128 256 L 256 256 L 256 228 C 256 172.772 211.228 128 156 128 L 256 128 L 256 0 Z" fill="currentColor"/></svg>
+    </div>
+    <div class="shape-float shape-2" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none"><path d="M 64 128 C 64 163.346 92.654 192 128 192 L 128 256 C 57.308 256 0 198.692 0 128 Z M 192 128 C 192 163.346 220.654 192 256 192 L 256 256 C 185.308 256 128 198.692 128 128 Z M 64 0 C 64 35.346 92.654 64 128 64 L 128 128 C 57.308 128 0 70.692 0 0 Z M 192 0 C 192 35.346 220.654 64 256 64 L 256 128 C 185.308 128 128 70.692 128 0 Z" fill="currentColor"/></svg>
+    </div>
+
+    <div class="section-header">
+        <h2 class="section-title">Shop by <em>Category</em></h2>
+        <p class="section-subtitle">Find exactly what you're looking for</p>
+    </div>
+    <div class="category-scroll">
+        {% for cat in categories %}
+        <a href="{% url 'search' %}?category={{ cat.slug }}" class="category-card">
+            <span class="category-icon">{{ cat.icon|safe }}</span>
+            <span class="category-name">{{ cat.name }}</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Flash Sale / Deal of the Day -->
+{% if flash_products %}
+<section class="section section-flash">
+    <div class="shape-float shape-4" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none"><path d="M 28 128 C 83.228 128 128 172.772 128 228 C 128 172.772 172.772 128 228 128 Z M 256 256 L 0 256 L 0 0 L 28 0 C 83.228 0 128 44.772 128 100 C 128 44.772 172.772 0 228 0 L 256 0 Z" fill="currentColor"/></svg>
+    </div>
+    <div class="shape-float shape-3" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none"><path d="M 60 136 C 93.137 136 120 162.863 120 196 C 120 229.137 93.137 256 60 256 C 26.863 256 0 229.137 0 196 C 0 162.863 26.863 136 60 136 Z M 196 136 C 229.137 136 256 162.863 256 196 C 256 229.137 229.137 256 196 256 C 162.863 256 136 229.137 136 196 C 136 162.863 162.863 136 196 136 Z M 128 104 C 141.255 104 152 114.745 152 128 C 152 141.255 141.255 152 128 152 C 114.745 152 104 141.255 104 128 C 104 114.745 114.745 104 128 104 Z M 60 0 C 93.137 0 120 26.863 120 60 C 120 93.137 93.137 120 60 120 C 26.863 120 0 93.137 0 60 C 0 26.863 26.863 0 60 0 Z M 196 0 C 229.137 0 256 26.863 256 60 C 256 93.137 229.137 120 196 120 C 162.863 120 136 93.137 136 60 C 136 26.863 162.863 0 196 0 Z" fill="currentColor"/></svg>
+    </div>
+    <div class="section-header">
+        <div class="flash-header-row">
+            <h2 class="section-title">Deal of the <em>Day</em></h2>
+            <div class="flash-timer" id="flash-timer">
+                <span class="timer-label">Ends in</span>
+                <div class="timer-digits">
+                    <span class="timer-unit"><strong id="timer-hours">02</strong><small>hrs</small></span>
+                    <span class="timer-sep">:</span>
+                    <span class="timer-unit"><strong id="timer-mins">45</strong><small>min</small></span>
+                    <span class="timer-sep">:</span>
+                    <span class="timer-unit"><strong id="timer-secs">30</strong><small>sec</small></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="product-scroll">
+        {% for product in flash_products %}
+        <a href="{% url 'product_detail' product.pk %}" class="product-card">
+            <div class="product-image-wrap">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                {% else %}
+                <div class="product-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                {% endif %}
+                <span class="product-badge">-{{ product.flash_sales.first.discount_percent }}%</span>
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">{{ product.title }}</h3>
+                <div class="product-price">
+                    {% if product.discounted_price %}
+                    <span class="price-old">NPR {{ product.price|floatformat:0 }}</span>
+                    <span class="price-new">NPR {{ product.discounted_price|floatformat:0 }}</span>
+                    {% else %}
+                    <span class="price-new">NPR {{ product.price|floatformat:0 }}</span>
+                    {% endif %}
+                </div>
+                <span class="product-location">{{ product.location }}</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- All Products -->
+<section class="section">
+    <div class="shape-float shape-5" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none"><path d="M 128 128 C 198.692 128 256 185.308 256 256 L 200 256 C 200 216.235 167.765 184 128 184 C 88.236 184 56 216.235 56 256 L 0 256 C 0 185.308 57.308 128 128 128 Z M 256 0 C 256 70.692 198.692 128 128 128 C 57.308 128 0 70.692 0 0 Z" fill="currentColor"/></svg>
+    </div>
+    <div class="shape-float shape-6" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" fill="none"><path d="M 128 128 L 128 78 C 128 105.614 105.614 128 78 128 L 128 128 L 128 178 C 128 150.386 150.386 128 178 128 Z M 256 256 L 128 256 L 128 206 C 128 233.614 105.614 256 78 256 L 0 256 L 0 0 L 128 0 L 128 50 C 128 22.386 150.386 0 178 0 L 256 0 Z" fill="currentColor"/></svg>
+    </div>
+    <div class="section-header">
+        <h2 class="section-title">Latest <em>Listings</em></h2>
+        <p class="section-subtitle">Fresh finds from sellers across Nepal</p>
+    </div>
+    <div class="product-grid">
+        {% for product in products %}
+        <a href="{% url 'product_detail' product.pk %}" class="product-card">
+            <div class="product-image-wrap">
+                {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.title }}">
+                {% else %}
+                <div class="product-placeholder">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                {% endif %}
+                {% if product.has_flash_sale %}
+                <span class="product-badge">SALE</span>
+                {% endif %}
+            </div>
+            <div class="product-info">
+                <span class="product-category-tag">{{ product.get_category_display }}</span>
+                <h3 class="product-title">{{ product.title }}</h3>
+                <div class="product-price">
+                    <span class="price-new">NPR {{ product.price|floatformat:0 }}</span>
+                </div>
+                <span class="product-location">{{ product.location }}</span>
+            </div>
+        </a>
+        {% empty %}
+        <div class="empty-state">
+            <p>No products yet. Be the first to <a href="{% url 'post_item' %}">post an item</a>!</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="cta-banner">
+    <div class="cta-content">
+        <h2>Start Selling Today</h2>
+        <p>Join thousands of sellers on Sastobazzar. Post your first 5 items for free.</p>
+        <a href="{% url 'signup' %}" class="btn btn-white btn-lg">Get Started</a>
+    </div>
+</section>
+{% endblock %}

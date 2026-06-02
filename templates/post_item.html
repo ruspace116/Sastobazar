@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{% if editing %}Edit Item{% else %}Post an Item{% endif %} — Sastobazzar{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="sidebar-user">
+            <div class="sidebar-avatar">{{ user.username|first|upper }}</div>
+            <div class="sidebar-userinfo">
+                <strong>{{ user.get_full_name|default:user.username }}</strong>
+                <small>{{ user.email }}</small>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="sidebar-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                Dashboard
+            </a>
+            <a href="{% url 'post_item' %}" class="sidebar-link active">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                Post an Item
+            </a>
+            <a href="{% url 'wishlist' %}" class="sidebar-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                Wishlist
+            </a>
+            <div class="sidebar-divider"></div>
+            <a href="{% url 'logout' %}" class="sidebar-link sidebar-link-danger">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Logout
+            </a>
+        </nav>
+    </aside>
+
+    <div class="dashboard-main">
+        <div class="dashboard-header">
+            <h1>{% if editing %}Edit <em>Item</em>{% else %}Post an <em>Item</em>{% endif %}</h1>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="post-form">
+            {% csrf_token %}
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="id_title">Title</label>
+                    {{ form.title }}
+                    {% if form.title.errors %}<span class="form-error">{{ form.title.errors.0 }}</span>{% endif %}
+                </div>
+            </div>
+
+            <div class="form-row form-row-2col">
+                <div class="form-group">
+                    <label for="id_category">Category</label>
+                    {{ form.category }}
+                    {% if form.category.errors %}<span class="form-error">{{ form.category.errors.0 }}</span>{% endif %}
+                </div>
+                <div class="form-group">
+                    <label for="id_price">Price (NPR)</label>
+                    {{ form.price }}
+                    {% if form.price.errors %}<span class="form-error">{{ form.price.errors.0 }}</span>{% endif %}
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="id_location">Location</label>
+                    {{ form.location }}
+                    {% if form.location.errors %}<span class="form-error">{{ form.location.errors.0 }}</span>{% endif %}
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="id_description">Description</label>
+                    {{ form.description }}
+                    {% if form.description.errors %}<span class="form-error">{{ form.description.errors.0 }}</span>{% endif %}
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Product Image</label>
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-content" id="upload-content">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <p>Drag & drop an image here, or <strong>click to browse</strong></p>
+                            <small>JPG, PNG up to 5MB</small>
+                        </div>
+                        <img id="image-preview" class="upload-preview" style="display:none">
+                        {{ form.image }}
+                    </div>
+                    {% if form.image.errors %}<span class="form-error">{{ form.image.errors.0 }}</span>{% endif %}
+                </div>
+            </div>
+
+            <div class="form-row">
+                <button type="submit" class="btn btn-accent btn-lg">
+                    {% if editing %}Update Item{% else %}Post an Item{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const uploadZone = document.getElementById('upload-zone');
+const fileInput = document.getElementById('id_image') || document.querySelector('input[type="file"]');
+const preview = document.getElementById('image-preview');
+const uploadContent = document.getElementById('upload-content');
+
+if (uploadZone && fileInput) {
+    uploadZone.addEventListener('click', () => fileInput.click());
+    uploadZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadZone.classList.add('dragover');
+    });
+    uploadZone.addEventListener('dragleave', () => uploadZone.classList.remove('dragover'));
+    uploadZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadZone.classList.remove('dragover');
+        if (e.dataTransfer.files.length) {
+            fileInput.files = e.dataTransfer.files;
+            showPreview(e.dataTransfer.files[0]);
+        }
+    });
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files.length) showPreview(e.target.files[0]);
+    });
+}
+
+function showPreview(file) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        preview.src = e.target.result;
+        preview.style.display = 'block';
+        if (uploadContent) uploadContent.style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+}
+</script>
+{% endblock %}
