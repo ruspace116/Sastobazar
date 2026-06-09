@@ -16,7 +16,7 @@ class SignUpForm(UserCreationForm):
         for field_name, field in self.fields.items():
             field.widget.attrs['class'] = 'form-input'
             field.widget.attrs['placeholder'] = field.label
-
+ 
 
 class LoginForm(AuthenticationForm):
     username = forms.CharField(label='Phone Number or Username')
